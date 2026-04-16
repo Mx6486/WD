@@ -1,0 +1,25 @@
+<!-- Slip 10 -->
+<!-- Q. 1) Create a HTML file to insert text before and after a Paragraph using jQuery.
+[Hint : Use before( ) and after( )] [Marks 15] -->
+
+<html>
+<head>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function(){
+    $("button").click(function(){
+        $("p").before("<b>Before Text</b><br>");
+        $("p").after("<br><b>After Text</b>");
+    });
+});
+</script>
+</head>
+<body>
+
+<p>This is a paragraph.</p>
+<p>This is another paragraph.</p>
+
+<button>Click</button>
+
+</body>
+</html>

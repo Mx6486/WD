@@ -1,0 +1,75 @@
+<!-- Slip 13 -->
+<!-- Q. 1) Write AJAX program where the user is requested to write his or her name in a text box, and the
+server keeps sending back responses while the user is typing. If the user name is not entered then the
+message displayed will be, “Stranger, please tell me your name!”. If the name is Rohit, Virat, Dhoni,
+Ashwin or Harbhajan , the server responds with “Hello, master !”. If the name is anything else, the
+message will be “, I don’t know you!” [Marks 15] -->
+
+<html>
+<head>
+<script>
+function showHint(str)
+{
+    if(str.length==0)
+    {
+        document.getElementById("msg").innerHTML="Stranger, please tell me your name!";
+        return;
+    }
+
+    var xmlhttp = new XMLHttpRequest();
+    xmlhttp.onreadystatechange = function()
+    {
+        if(xmlhttp.readyState==4 && xmlhttp.status==200)
+        {
+            document.getElementById("msg").innerHTML=xmlhttp.responseText;
+        }
+    };
+    xmlhttp.open("GET","getname.php?q="+str,true);
+    xmlhttp.send();
+}
+</script>
+</head>
+<body>
+Enter Name : <input type="text" onkeyup="showHint(this.value)">
+<p id="msg">Stranger, please tell me your name!</p>
+</body>
+</html>
+
+
+
+
+<!--
+// getname.php Slip 13 (Seperate file)
+
+
+<?php
+
+// Q. 1) Write AJAX program where the user is requested to write his or her name in a text box, and the
+// server keeps sending back responses while the user is typing. If the user name is not entered then the
+// message displayed will be, “Stranger, please tell me your name!”. If the name is Rohit, Virat, Dhoni,
+// Ashwin or Harbhajan , the server responds with “Hello, master !”. If the name is anything else, the
+// message will be “, I don’t know you!” [Marks 15]
+
+$q = $_REQUEST["q"];
+
+if($q=="")
+{
+    echo "Stranger, please tell me your name!";
+}
+else
+{
+    $arr = array("Rohit","Virat","Dhoni","Ashwin","Harbhajan");
+    if(in_array($q,$arr))
+    {
+        echo "Hello, master !";
+    }
+    else
+    {
+        echo $q.", I don't know you!";
+    }
+}
+?>
+
+
+-->
+

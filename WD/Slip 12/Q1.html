@@ -1,0 +1,72 @@
+<!-- Slip 12 -->
+<!-- Q. 1) Write AJAX program to read contact.dat file and print the contents of the file in a tabular format
+when the user clicks on print button. Contact.dat file should contain srno, name, residence number,
+mobile number, Address. [Enter at least 3 record in contact.dat file] [Marks 15] -->
+
+<html>
+<head>
+<script>
+function load()
+{
+    var xhr;
+    if(window.XMLHttpRequest)
+    {
+        xhr = new XMLHttpRequest();
+    }
+    else
+    {
+        xhr = new ActiveXObject("Microsoft.XMLHTTP");
+    }
+
+    xhr.open("GET","file.php",true);
+    xhr.send();
+
+    xhr.onreadystatechange = function()
+    {
+        if(xhr.readyState==4 && xhr.status==200)
+        {
+            document.getElementById("myDiv").innerHTML = xhr.responseText;
+        }
+    }
+}
+</script>
+</head>
+<body>
+<form>
+<button type="button" onclick="load()">Print</button>
+<div id="myDiv"></div>
+</form>
+</body>
+</html>
+
+
+<!--
+
+// file.php Slip 12 (Seperate file)
+
+<?php
+
+$fp = fopen("contact.dat","r");
+
+echo "<table border=1>";
+echo "<tr><th>Sr.No</th><th>Name</th><th>Residence No</th><th>Mobile No</th><th>Address</th></tr>";
+
+while($row = fscanf($fp,"%s %s %s %s %s"))
+{
+    echo "<tr>";
+    foreach($row as $r)
+    {
+        echo "<td>$r</td>";
+    }
+    echo "</tr>";
+}
+
+echo "</table>";
+fclose($fp);
+?>
+
+//contact.dat (Seperate file)
+
+1 Amit 246810 9876543210 Pune
+2 Neha 135791 9988776655 Nashik
+3 Rahul 223344 9123456780 Mumbai

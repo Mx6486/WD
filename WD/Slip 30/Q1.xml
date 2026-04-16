@@ -1,0 +1,55 @@
+<!-- Slip 30 -->
+<!-- Q. 1) Create a XML file which gives details of books available in “Bookstore” from following
+categories.
+1) Yoga
+2) Story
+3) Technical
+and elements in each category are in the following format
+<Book>
+<Book_Title>--------------</Book_Title>
+<Book_Author>---------------</Book_Author>
+<Book_Price>--------------</Book_Price>
+</Book>
+Save the file as “Bookcategory.xml” [Marks 15] -->
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Bookstore>
+    <Yoga>
+        <Book>
+            <Book_Title>Yoga for Health</Book_Title>
+            <Book_Author>R. Patil</Book_Author>
+            <Book_Price>250</Book_Price>
+        </Book>
+        <Book>
+            <Book_Title>Daily Yoga</Book_Title>
+            <Book_Author>S. Joshi</Book_Author>
+            <Book_Price>300</Book_Price>
+        </Book>
+    </Yoga>
+
+    <Story>
+        <Book>
+            <Book_Title>Magic Lamp</Book_Title>
+            <Book_Author>A. Kulkarni</Book_Author>
+            <Book_Price>200</Book_Price>
+        </Book>
+        <Book>
+            <Book_Title>Short Stories</Book_Title>
+            <Book_Author>P. Deshmukh</Book_Author>
+            <Book_Price>220</Book_Price>
+        </Book>
+    </Story>
+
+    <Technical>
+        <Book>
+            <Book_Title>PHP Basics</Book_Title>
+            <Book_Author>M. Shah</Book_Author>
+            <Book_Price>450</Book_Price>
+        </Book>
+        <Book>
+            <Book_Title>Python Guide</Book_Title>
+            <Book_Author>N. Jadhav</Book_Author>
+            <Book_Price>500</Book_Price>
+        </Book>
+    </Technical>
+</Bookstore>

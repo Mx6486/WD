@@ -1,0 +1,36 @@
+<!-- Slip 5 -->
+<!-- Q. 1) Create XML file named “Item.xml” with item-name, item-rate, item quantity Store the details of 5
+Items of different Types [Marks 15] -->
+
+<?xml version="1.0" encoding="UTF-8"?>
+<items>
+    <item>
+        <item-name>Pen</item-name>
+        <item-rate>10</item-rate>
+        <item-quantity>50</item-quantity>
+    </item>
+
+    <item>
+        <item-name>Pencil</item-name>
+        <item-rate>5</item-rate>
+        <item-quantity>100</item-quantity>
+    </item>
+
+    <item>
+        <item-name>Notebook</item-name>
+        <item-rate>40</item-rate>
+        <item-quantity>30</item-quantity>
+    </item>
+
+    <item>
+        <item-name>Eraser</item-name>
+        <item-rate>3</item-rate>
+        <item-quantity>60</item-quantity>
+    </item>
+
+    <item>
+        <item-name>Marker</item-name>
+        <item-rate>25</item-rate>
+        <item-quantity>20</item-quantity>
+    </item>
+</items>

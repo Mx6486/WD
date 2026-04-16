@@ -1,0 +1,97 @@
+<!-- Slip 26 -->
+<!-- Q. 1) Create employee table as follows EMP (eno, ename, designation, salary). Write Ajax program to
+select the employees name and print the selected employee’s details. [Marks 15] -->
+
+<html>
+<head>
+<script>
+function showEmp(str)
+{
+    if(str=="")
+    {
+        document.getElementById("txtHint").innerHTML="";
+        return;
+    }
+
+    var xmlhttp = new XMLHttpRequest();
+    xmlhttp.onreadystatechange = function()
+    {
+        if(this.readyState==4 && this.status==200)
+        {
+            document.getElementById("txtHint").innerHTML=this.responseText;
+        }
+    };
+
+    xmlhttp.open("GET","getemp.php?q="+str,true);
+    xmlhttp.send();
+}
+</script>
+</head>
+<body>
+
+<h2>Select Employee Name</h2>
+
+<select onchange="showEmp(this.value)">
+    <option value="">Select Employee</option>
+    <option value="Amit">Amit</option>
+    <option value="Neha">Neha</option>
+    <option value="Rahul">Rahul</option>
+</select>
+
+<br><br>
+
+<div id="txtHint"><b>Employee details will appear here</b></div>
+
+</body>
+</html>
+
+
+
+<!--
+
+// Slip 26 getemp.php (Seperate File)
+
+<?php
+$q = $_GET['q'];
+$con = pg_connect("host=localhost dbname=EmployeeDB user=postgres password=postgres");
+$sql = "select * from emp where ename='$q'";
+$result = pg_query($con, $sql);
+
+while($row = pg_fetch_array($result))
+{
+    echo "<table border=1>";
+    echo "<tr>";
+    echo "<th>ENO</th>";
+    echo "<th>ENAME</th>";
+    echo "<th>DESIGNATION</th>";
+    echo "<th>SALARY</th>";
+    echo "</tr>";
+
+    echo "<tr>";
+    echo "<td>".$row['eno']."</td>";
+    echo "<td>".$row['ename']."</td>";
+    echo "<td>".$row['designation']."</td>";
+    echo "<td>".$row['salary']."</td>";
+    echo "</tr>";
+    echo "</table>";
+}
+
+pg_close($con);
+?>
+
+
+//Slip 26 emp.sql (Seperate File)
+
+create table emp(
+    eno int,
+    ename varchar(20),
+    designation varchar(20),
+    salary int
+);
+
+insert into emp values(1,'Amit','Manager',35000);
+insert into emp values(2,'Neha','Clerk',25000);
+insert into emp values(3,'Rahul','Developer',40000);
+
+
+-->

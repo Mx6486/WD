@@ -1,0 +1,101 @@
+<!-- Slip 16 -->
+<!-- Q. 1) Write Ajax program to get book details from XML file when user select a book name. Create XML
+file for storing details of book(title, author, year, price). [Marks 15] -->
+
+<html>
+<head>
+<script>
+function showBook(str)
+{
+    if(str=="")
+    {
+        document.getElementById("txtHint").innerHTML="";
+        return;
+    }
+
+    var xmlhttp = new XMLHttpRequest();
+    xmlhttp.onreadystatechange = function()
+    {
+        if(this.readyState==4 && this.status==200)
+        {
+            document.getElementById("txtHint").innerHTML=this.responseText;
+        }
+    };
+    xmlhttp.open("GET","getbook.php?q="+str,true);
+    xmlhttp.send();
+}
+</script>
+</head>
+<body>
+
+<h2>Select Book Name</h2>
+
+<select onchange="showBook(this.value)">
+    <option value="">Select Book</option>
+    <option value="PHP">PHP</option>
+    <option value="Java">Java</option>
+    <option value="Python">Python</option>
+</select>
+
+<br><br>
+
+<div id="txtHint"><b>Book details will appear here</b></div>
+
+</body>
+</html>
+
+<!--
+
+// book.xml --Slip 16 -- (Seperate File)
+
+<?xml version="1.0" encoding="UTF-8"?>
+<books>
+    <book>
+        <title>PHP</title>
+        <author>R. Mehta</author>
+        <year>2020</year>
+        <price>350</price>
+    </book>
+    <book>
+        <title>Java</title>
+        <author>S. Kadam</author>
+        <year>2019</year>
+        <price>400</price>
+    </book>
+    <book>
+        <title>Python</title>
+        <author>A. Patil</author>
+        <year>2021</year>
+        <price>450</price>
+    </book>
+</books>
+
+
+// getbook.php --Slip 16 -- (Seperate File)
+
+
+<?php
+$q = $_GET['q'];
+
+$xml = simplexml_load_file("book.xml");
+
+echo "<table border=1>";
+echo "<tr><th>Title</th><th>Author</th><th>Year</th><th>Price</th></tr>";
+
+foreach($xml->book as $b)
+{
+    if($b->title == $q)
+    {
+        echo "<tr>";
+        echo "<td>".$b->title."</td>";
+        echo "<td>".$b->author."</td>";
+        echo "<td>".$b->year."</td>";
+        echo "<td>".$b->price."</td>";
+        echo "</tr>";
+    }
+}
+
+echo "</table>";
+?>
+
+-->

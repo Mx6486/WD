@@ -1,0 +1,40 @@
+<!-- Slip 20 -->
+<!-- Q. 1) create a student.xml file containing at least 5 student information [Marks 15] -->
+
+<?xml version="1.0" encoding="UTF-8"?>
+<students>
+    <student>
+        <rollno>1</rollno>
+        <name>Amit</name>
+        <address>Pune</address>
+        <course>BSc(CS)</course>
+    </student>
+
+    <student>
+        <rollno>2</rollno>
+        <name>Neha</name>
+        <address>Nashik</address>
+        <course>BSc(CS)</course>
+    </student>
+
+    <student>
+        <rollno>3</rollno>
+        <name>Rahul</name>
+        <address>Mumbai</address>
+        <course>BCA</course>
+    </student>
+
+    <student>
+        <rollno>4</rollno>
+        <name>Pooja</name>
+        <address>Satara</address>
+        <course>MSc(CS)</course>
+    </student>
+
+    <student>
+        <rollno>5</rollno>
+        <name>Sneha</name>
+        <address>Kolhapur</address>
+        <course>BSc(IT)</course>
+    </student>
+</students>

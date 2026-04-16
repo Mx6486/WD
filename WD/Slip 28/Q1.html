@@ -1,0 +1,79 @@
+<!-- Slip 28 -->
+<!-- Q. 1) Write a PHP script using AJAX concept, to check user name and password are valid or Invalid (use
+database to store user name and password). [Marks 15] -->
+
+<html>
+<head>
+<script>
+function checkLogin()
+{
+    var uname = document.getElementById("uname").value;
+    var pass = document.getElementById("pass").value;
+
+    var xmlhttp = new XMLHttpRequest();
+    xmlhttp.onreadystatechange = function()
+    {
+        if(this.readyState==4 && this.status==200)
+        {
+            document.getElementById("msg").innerHTML = this.responseText;
+        }
+    };
+
+    xmlhttp.open("GET","checklogin.php?uname="+uname+"&pass="+pass,true);
+    xmlhttp.send();
+}
+</script>
+</head>
+<body>
+
+<h2>Login Form</h2>
+
+User Name : <input type="text" id="uname"><br><br>
+Password : <input type="password" id="pass"><br><br>
+
+<input type="button" value="Check" onclick="checkLogin()">
+
+<p id="msg"></p>
+
+</body>
+</html>
+
+
+
+<!-- checklogin.php Slip 28 --(Seperate File)
+
+<?php
+$uname = $_GET['uname'];
+$pass = $_GET['pass'];
+
+$con = pg_connect("host=localhost dbname=LoginDB user=postgres password=postgres");
+
+$sql = "select * from users where username='$uname' and password='$pass'";
+$result = pg_query($con, $sql);
+
+if(pg_num_rows($result) > 0)
+{
+    echo "Valid User Name and Password";
+}
+else
+{
+    echo "Invalid User Name or Password";
+}
+
+pg_close($con);
+?>
+
+
+// users.sql  Slip 28 --(Seperate File)
+
+
+create table users(
+    username varchar(20),
+    password varchar(20)
+);
+
+insert into users values('admin','123');
+insert into users values('amit','amit123');
+insert into users values('neha','neha123');
+
+-->

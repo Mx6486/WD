@@ -1,0 +1,29 @@
+<!-- Slip 18 -->
+<!-- Q. 1) Write a Java Script Program to print Fibonacci numbers on onclick event. [Marks 15] -->
+
+<html>
+<head>
+<script>
+function fibo()
+{
+    var n = prompt("Enter number");
+    var a = 0, b = 1, c, i;
+    var str = a + " " + b;
+
+    for(i=3; i<=n; i++)
+    {
+        c = a + b;
+        str = str + " " + c;
+        a = b;
+        b = c;
+    }
+
+    document.getElementById("demo").innerHTML = str;
+}
+</script>
+</head>
+<body>
+<input type="button" value="Print Fibonacci" onclick="fibo()">
+<p id="demo"></p>
+</body>
+</html>

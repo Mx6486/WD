@@ -1,0 +1,40 @@
+<!-- Slip 11 -->
+<!-- Q. 1) Write a Javascript program to accept name of student, change font color to red, font size to 18 if
+student name is present otherwise on clicking on empty text box display image which changes its size
+(Use onblur, onload, onmousehover, onmouseclick, onmouseup) [Marks 15] -->
+
+<html>
+<body onload="alert('Welcome! Enter student name')">
+
+<input type="text" id="name" placeholder="Enter name"
+onblur="changeStyle()" onclick="showImage()">
+
+<br><br>
+
+<img id="img" src="image.jpg" style="display:none;"
+onmouseover="this.style.width='120px'"
+onmouseup="this.style.width='100px'">
+
+<script>
+function changeStyle()
+{
+    var x = document.getElementById("name");
+    if(x.value != "")
+    {
+        x.style.color = "red";
+        x.style.fontSize = "18px";
+    }
+}
+
+function showImage()
+{
+    var x = document.getElementById("name");
+    if(x.value == "")
+    {
+        document.getElementById("img").style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>

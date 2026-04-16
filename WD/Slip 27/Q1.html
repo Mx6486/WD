@@ -1,0 +1,75 @@
+<!-- Slip 27 -->
+<!-- Q. 1) Create web Application that contains Voters details and check proper validation for (name,
+age, and nationality), as Name should be in upper case letters only, Age should not be less than
+18 yrs and Nationality should be Indian.(use HTML-AJAX-PHP) [Marks 15] -->
+
+<html>
+<head>
+<script>
+function validateVoter()
+{
+    var name = document.getElementById("name").value;
+    var age = document.getElementById("age").value;
+    var nationality = document.getElementById("nationality").value;
+
+    var xmlhttp = new XMLHttpRequest();
+    xmlhttp.onreadystatechange = function()
+    {
+        if(this.readyState==4 && this.status==200)
+        {
+            document.getElementById("msg").innerHTML = this.responseText;
+        }
+    };
+
+    xmlhttp.open("GET","check.php?name="+name+"&age="+age+"&nationality="+nationality,true);
+    xmlhttp.send();
+}
+</script>
+</head>
+<body>
+
+<h2>Voter Details</h2>
+
+Name : <input type="text" id="name"><br><br>
+Age : <input type="text" id="age"><br><br>
+Nationality : <input type="text" id="nationality"><br><br>
+
+<input type="button" value="Check" onclick="validateVoter()">
+
+<p id="msg"></p>
+
+</body>
+</html>
+
+<!--
+// Slip 27 check.php --(Seperate File)
+
+
+<?php
+$name = $_GET['name'];
+$age = $_GET['age'];
+$nationality = $_GET['nationality'];
+
+if($name == "" || $age == "" || $nationality == "")
+{
+    echo "Enter all details";
+}
+else if($name != strtoupper($name))
+{
+    echo "Name should be in upper case letters only";
+}
+else if($age < 18)
+{
+    echo "Age should not be less than 18 yrs";
+}
+else if($nationality != "Indian")
+{
+    echo "Nationality should be Indian";
+}
+else
+{
+    echo "Valid Voter Details";
+}
+?>
+
+-->

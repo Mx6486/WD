@@ -1,0 +1,96 @@
+<!-- Slip 14 -->
+<!-- Q. 1) Create TEACHER table as follows TEACHER(tno, tname, qualification, salary). Write Ajax
+program to select a teachers name and print the selected teachers details [Marks 15] -->
+
+<html>
+<head>
+<script>
+function showTeacher(str)
+{
+    if(str=="")
+    {
+        document.getElementById("txtHint").innerHTML="";
+        return;
+    }
+
+    var xmlhttp = new XMLHttpRequest();
+    xmlhttp.onreadystatechange = function()
+    {
+        if(this.readyState==4 && this.status==200)
+        {
+            document.getElementById("txtHint").innerHTML=this.responseText;
+        }
+    };
+
+    xmlhttp.open("GET","getteacher.php?q="+str,true);
+    xmlhttp.send();
+}
+</script>
+</head>
+<body>
+
+<h2>Select Teacher Name</h2>
+
+<select onchange="showTeacher(this.value)">
+    <option value="">Select Teacher</option>
+    <option value="Amit">Amit</option>
+    <option value="Rita">Rita</option>
+    <option value="Suresh">Suresh</option>
+</select>
+
+<br><br>
+
+<div id="txtHint"><b>Teacher details will appear here</b></div>
+
+</body>
+</html>
+
+
+<!--
+
+// getteacher.php -- Slip 14 (Seperate File)
+
+<?php
+$q = $_GET['q'];
+
+$con = pg_connect("host=localhost dbname=TeacherDB user=postgres password=postgres");
+
+$sql = "select * from teacher where tname='$q'";
+$result = pg_query($con, $sql);
+
+while($row = pg_fetch_array($result))
+{
+    echo "<table border=1>";
+    echo "<tr>";
+    echo "<th>TNo</th>";
+    echo "<th>Name</th>";
+    echo "<th>Qualification</th>";
+    echo "<th>Salary</th>";
+    echo "</tr>";
+
+    echo "<tr>";
+    echo "<td>".$row['tno']."</td>";
+    echo "<td>".$row['tname']."</td>";
+    echo "<td>".$row['qualification']."</td>";
+    echo "<td>".$row['salary']."</td>";
+    echo "</tr>";
+    echo "</table>";
+}
+
+pg_close($con);
+?>
+
+// teacher.sql -- Slip 14
+
+create table teacher(
+    tno int,
+    tname varchar(20),
+    qualification varchar(20),
+    salary int
+);
+
+insert into teacher values(1,'Amit','MCA',25000);
+insert into teacher values(2,'Rita','MSc',30000);
+insert into teacher values(3,'Suresh','MTech',35000);
+
+-->
